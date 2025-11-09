@@ -1,0 +1,77 @@
+<Window x:Class="TaskManager.WPF.Windows.AddEditProjectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Add/Edit Project" Height="450" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="{Binding WindowTitle}" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Label Content="Name:" Style="{StaticResource StandardLabelStyle}"/>
+                <TextBox x:Name="NameTextBox" 
+                         Style="{StaticResource StandardTextBoxStyle}"
+                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Label Content="Description:" Style="{StaticResource StandardLabelStyle}" Margin="0,10,0,0"/>
+                <TextBox x:Name="DescriptionTextBox" 
+                         Style="{StaticResource StandardTextBoxStyle}"
+                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         Height="80"
+                         VerticalScrollBarVisibility="Auto"/>
+
+                <Label Content="Client:" Style="{StaticResource StandardLabelStyle}" Margin="0,10,0,0"/>
+                <ComboBox x:Name="ClientComboBox" 
+                          Style="{StaticResource StandardComboBoxStyle}"
+                          DisplayMemberPath="Name"
+                          SelectedValuePath="Id"
+                          SelectedValue="{Binding ClientId, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Label Content="Start Date:" Style="{StaticResource StandardLabelStyle}" Margin="0,10,0,0"/>
+                <DatePicker x:Name="StartDatePicker" 
+                            SelectedDate="{Binding StartDate, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="5"
+                            FontSize="14"/>
+
+                <Label Content="End Date (Optional):" Style="{StaticResource StandardLabelStyle}" Margin="0,10,0,0"/>
+                <DatePicker x:Name="EndDatePicker" 
+                            SelectedDate="{Binding EndDate, UpdateSourceTrigger=PropertyChanged}"
+                            Margin="5"
+                            FontSize="14"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <WrapPanel Grid.Row="2" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,20,0,0">
+            <Button Content="Save" 
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="SaveButton_Click"
+                    Width="100"
+                    Margin="5"/>
+            <Button Content="Cancel" 
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Click="CancelButton_Click"
+                    Width="100"
+                    Margin="5"/>
+        </WrapPanel>
+    </Grid>
+</Window>
+

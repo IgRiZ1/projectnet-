@@ -1,0 +1,53 @@
+<Window x:Class="TaskManager.WPF.Windows.UserManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Manage User Roles" Height="400" Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Manage User Roles" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <Label Content="User Email:" Style="{StaticResource StandardLabelStyle}"/>
+            <TextBox x:Name="EmailTextBox" 
+                     Style="{StaticResource StandardTextBoxStyle}"
+                     IsReadOnly="True"/>
+
+            <Label Content="User Roles:" Style="{StaticResource StandardLabelStyle}" Margin="0,15,0,0"/>
+            <ListBox x:Name="RolesListBox" 
+                     Margin="5"
+                     Height="150"
+                     SelectionMode="Multiple"/>
+        </StackPanel>
+
+        <WrapPanel Grid.Row="2" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,20,0,0">
+            <Button Content="Save" 
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="SaveButton_Click"
+                    Width="100"
+                    Margin="5"/>
+            <Button Content="Cancel" 
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Click="CancelButton_Click"
+                    Width="100"
+                    Margin="5"/>
+        </WrapPanel>
+    </Grid>
+</Window>
+

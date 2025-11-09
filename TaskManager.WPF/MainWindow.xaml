@@ -1,0 +1,74 @@
+<Window x:Class="TaskManager.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Task Manager - Professional Task Management System" 
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with User Info -->
+        <DockPanel Grid.Row="0" Background="{StaticResource PrimaryBrush}" Margin="0,0,0,1">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10">
+                <TextBlock Text="{Binding UserInfo}" 
+                           Foreground="White" 
+                           FontSize="14" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,15,0"/>
+                <Button Content="Logout" 
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="LogoutButton_Click"
+                        Padding="10,5"
+                        Background="#E74C3C"
+                        Foreground="White"/>
+            </StackPanel>
+            <TextBlock Text="Task Manager" 
+                       Foreground="White" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Margin="15,10"
+                       VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Navigation Menu (TabControl) -->
+            <TabControl x:Name="NavigationTabControl" 
+                        Grid.Column="0" 
+                        Background="{StaticResource PrimaryBrush}"
+                        BorderThickness="0"
+                        TabStripPlacement="Left"
+                        SelectionChanged="NavigationTabControl_SelectionChanged">
+                <!-- Tabs will be populated based on user role -->
+            </TabControl>
+
+            <!-- Content Area -->
+            <Grid Grid.Column="1" Margin="10">
+                <ContentControl x:Name="ContentArea"/>
+            </Grid>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" 
+                Background="#34495E" 
+                Padding="10,5">
+            <TextBlock Text="© 2024 Task Manager - Professional Task Management System" 
+                       Foreground="White" 
+                       FontSize="11" 
+                       HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>
+

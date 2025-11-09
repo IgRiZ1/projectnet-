@@ -1,0 +1,55 @@
+<UserControl x:Class="TaskManager.WPF.Views.ProjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with Buttons -->
+        <DockPanel Grid.Row="0" Margin="10">
+            <TextBlock Text="Projects" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       Foreground="{StaticResource PrimaryBrush}"
+                       VerticalAlignment="Center"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Add Project" 
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="AddProjectButton_Click"
+                        Margin="5"/>
+                <Button Content="Edit Project" 
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="EditProjectButton_Click"
+                        Margin="5"/>
+                <Button Content="Delete Project" 
+                        Style="{StaticResource DangerButtonStyle}"
+                        Click="DeleteProjectButton_Click"
+                        Margin="5"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="ProjectsDataGrid" 
+                  Grid.Row="1" 
+                  Style="{StaticResource StandardDataGridStyle}"
+                  AutoGenerateColumns="False"
+                  SelectionMode="Single"
+                  SelectionChanged="ProjectsDataGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="2*"/>
+                <DataGridTextColumn Header="Client" Binding="{Binding Client.Name}" Width="*"/>
+                <DataGridTextColumn Header="Start Date" Binding="{Binding StartDate, StringFormat=dd/MM/yyyy}" Width="100"/>
+                <DataGridTextColumn Header="End Date" Binding="{Binding EndDate, StringFormat=dd/MM/yyyy}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
+

@@ -1,0 +1,100 @@
+<UserControl x:Class="TaskManager.WPF.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Dashboard" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   Margin="10"/>
+
+        <UniformGrid Grid.Row="1" 
+                     Columns="2" 
+                     Rows="2" 
+                     Margin="10">
+            <!-- Statistics Cards -->
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    Padding="20" 
+                    Margin="5"
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Total Projects" 
+                               FontSize="14" 
+                               Foreground="#7F8C8D"/>
+                    <TextBlock x:Name="TotalProjectsText" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource PrimaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    Padding="20" 
+                    Margin="5"
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Total Tasks" 
+                               FontSize="14" 
+                               Foreground="#7F8C8D"/>
+                    <TextBlock x:Name="TotalTasksText" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource SecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    Padding="20" 
+                    Margin="5"
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Completed Tasks" 
+                               FontSize="14" 
+                               Foreground="#7F8C8D"/>
+                    <TextBlock x:Name="CompletedTasksText" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource SuccessBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    Padding="20" 
+                    Margin="5"
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Pending Tasks" 
+                               FontSize="14" 
+                               Foreground="#7F8C8D"/>
+                    <TextBlock x:Name="PendingTasksText" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource WarningBrush}"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</UserControl>
+
